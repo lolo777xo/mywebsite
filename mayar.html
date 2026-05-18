@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mayar</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Web Net</title>
+
+<!-- إصلاح ظهور الصور عند إرسال الموقع -->
+<meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<meta property="og:title" content="Web Net">
+<meta property="og:description" content="شركة Web Net لتصميم المواقع والتطبيقات الحديثة">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+scroll-behavior:smooth;
+}
+
+body{
+direction:rtl;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+overflow-x:hidden;
+}
+
+/* شاشة الترحيب */
+
+#welcome-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to right,#ff2e93,#ff66b3);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+animation:hideScreen 4s forwards;
+}
+
+#welcome-screen h1{
+font-size:70px;
+color:white;
+text-shadow:0 0 20px white;
+animation:pulse 1.5s infinite;
+}
+
+#welcome-screen p{
+color:white;
+font-size:25px;
+margin-top:15px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+@keyframes hideScreen{
+0%,85%{
+opacity:1;
+visibility:visible;
+}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+/* ورود */
+
+.flowers{
+text-align:center;
+font-size:32px;
+padding:12px;
+background:white;
+color:#ff2e93;
+font-weight:bold;
+letter-spacing:4px;
+}
+
+/* الهيدر */
+
+header{
+background:linear-gradient(to right,#ff2e93,#ff66b3);
+color:white;
+text-align:center;
+padding:35px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.logo{
+width:100px;
+margin-bottom:15px;
+animation:rotate 8s linear infinite;
+}
+
+@keyframes rotate{
+100%{
+transform:rotate(360deg);
+}
+}
+
+.logo-text{
+font-size:65px;
+font-weight:bold;
+text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+.logo-text span{
+color:yellow;
+}
+
+header p{
+font-size:23px;
+margin-top:12px;
+}
+
+/* البحث */
+
+.search-box{
+margin-top:25px;
+}
+
+.search-box input{
+width:320px;
+padding:15px;
+border:none;
+border-radius:20px;
+font-size:16px;
+box-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+.search-box button{
+padding:15px 25px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff2e93;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+font-size:16px;
+}
+
+.search-box button:hover{
+background:yellow;
+transform:scale(1.08);
+}
+
+/* الأزرار */
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+padding:20px;
+background:#ff4da6;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+nav button{
+background:white;
+color:#ff2e93;
+border:none;
+padding:15px 25px;
+border-radius:20px;
+cursor:pointer;
+font-size:17px;
+font-weight:bold;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+nav button::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.4);
+transition:0.5s;
+}
+
+nav button:hover::before{
+left:100%;
+}
+
+nav button:hover{
+background:yellow;
+color:black;
+transform:translateY(-8px) scale(1.05);
+}
+
+/* الصفحات */
+
+.page{
+display:none;
+padding:50px 20px;
+text-align:center;
+animation:fade 0.7s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* البوكسات */
+
+.box{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:35px;
+box-shadow:0 12px 25px rgba(0,0,0,0.2);
+line-height:2.2;
+font-size:20px;
+}
+
+/* الصورة الرئيسية */
+
+.hero-img{
+width:430px;
+margin-top:25px;
+border-radius:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+transition:0.5s;
+}
+
+.hero-img:hover{
+transform:scale(1.05) rotate(1deg);
+}
+
+/* المنتجات */
+
+.products{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+width:290px;
+padding:18px;
+border-radius:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transition:0.5s;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.04);
+}
+
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:25px;
+}
+
+.card h3{
+margin-top:15px;
+font-size:25px;
+color:#ff2e93;
+}
+
+.card p{
+margin-top:10px;
+line-height:1.9;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#ff2e93;
+margin:12px;
+}
+
+.buy-btn{
+background:#ff2e93;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:20px;
+cursor:pointer;
+font-size:17px;
+transition:0.3s;
+}
+
+.buy-btn:hover{
+background:yellow;
+color:black;
+transform:scale(1.08);
+}
+
+/* التواصل */
+
+.social img{
+width:60px;
+margin:12px;
+transition:0.4s;
+}
+
+.social img:hover{
+transform:scale(1.2) rotate(12deg);
+}
+
+/* الفوتر */
+
+footer{
+background:#ff2e93;
+color:white;
+text-align:center;
+padding:18px;
+font-size:18px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الترحيب -->
+
+<div id="welcome-screen">
+
+<h1>🌸 مرحباً بكم 🌸</h1>
+
+<p>في عالم الإبداع الرقمي مع Web Net 💖</p>
+
+</div>
+
+<!-- ورود -->
+
+<div class="flowers">
+🌸 🌷 🌸 Web Net 🌸 🌷 🌸
+</div>
+
+<!-- الهيدر -->
+
+<header>
+
+<img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="logo">
+
+<div class="logo-text">
+Web <span>Net</span>
+</div>
+
+<p>
+✨ نصنع الإبداع الرقمي ونحوّل أفكارك إلى مواقع مذهلة ✨
+</p>
+
+<div class="search-box">
+
+<input type="text" id="searchInput" placeholder="ابحث عن منتج أو صفحة">
+
+<button onclick="searchSite()">بحث</button>
+
+</div>
+
+</header>
+
+<!-- الأزرار -->
+
+<nav>
+
+<button onclick="showPage('home')">🏠 الرئيسية</button>
+
+<button onclick="showPage('about')">💗 من نحن</button>
+
+<button onclick="showPage('products')">💻 المنتجات</button>
+
+<button onclick="showPage('prices')">💰 الخدمات</button>
+
+<button onclick="showPage('cart')">🛒 سلة الشراء</button>
+
+<button onclick="showPage('contact')">📞 اتصل بنا</button>
+
+</nav>
+
+<!-- الرئيسية -->
+
+<div id="home" class="page active">
+
+<div class="box">
+
+<h2>🏠 أهلاً بكم في Web Net</h2>
+
+<br>
+
+<p>
+مرحباً بكم في شركة Web Net الرائدة في عالم التكنولوجيا الحديثة
+وتصميم المواقع الإلكترونية والتطبيقات الذكية.
+</p>
+
+<p>
+نحن لا نصمم مواقع فقط، بل نصنع تجربة رقمية فخمة ومتكاملة
+تجعل مشروعك أكثر احترافية وتميزاً بين الجميع.
+</p>
+
+<p>
+نستخدم أحدث التقنيات العالمية لنمنح عملاءنا السرعة والأمان
+والتصميم العصري الجذاب الذي يلفت الأنظار.
+</p>
+
+<img class="hero-img"
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+
+</div>
+
+</div>
+
+<!-- من نحن -->
+
+<div id="about" class="page">
+
+<div class="box">
+
+<h2 style="
+font-size:45px;
+color:#ff2e93;
+text-shadow:0 0 10px pink;
+margin-bottom:25px;
+">
+💗 من نحن 💗
+</h2>
+
+<p style="
+line-height:2.5;
+font-size:20px;
+color:#444;
+text-align:center;
+">
+
+شركة <span style="color:#ff2e93;font-weight:bold;">Web Net</span>
+هي شركة تقنية حديثة متخصصة في تصميم وتطوير المواقع الإلكترونية
+والتطبيقات والمتاجر الرقمية بطريقة احترافية وعصرية تناسب جميع الأجهزة الحديثة.
+نسعى دائماً إلى تحويل أفكار العملاء إلى مشاريع رقمية ناجحة باستخدام أحدث تقنيات
+البرمجة والتصميم العالمية، مع التركيز على الجودة العالية والسرعة والأمان الكامل.
+كما نهتم بتقديم تجربة مستخدم مميزة وتصاميم جذابة تمنح المواقع مظهراً فخماً وعصرياً
+يجذب الانتباه ويعكس هوية المشروع بطريقة احترافية. ✨💖
+
+</p>
+
+<br><br>
+
+<div style="
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+">
+
+<div style="
+background:linear-gradient(to right,#ff9a9e,#fbc2eb);
+padding:25px;
+border-radius:25px;
+width:300px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+">
+
+<h3 style="
+color:white;
+font-size:28px;
+margin-bottom:15px;
+">
+🎯 رؤيتنا
+</h3>
+
+<p style="
+color:white;
+line-height:2;
+font-size:18px;
+">
+أن نصبح من أفضل الشركات العربية في مجال تصميم وتطوير المواقع
+والحلول الرقمية الحديثة بطريقة احترافية وعصرية.
+</p>
+
+</div>
+
+<div style="
+background:linear-gradient(to right,#ff66b3,#ff2e93);
+padding:25px;
+border-radius:25px;
+width:300px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+">
+
+<h3 style="
+color:white;
+font-size:28px;
+margin-bottom:15px;
+">
+📌 رسالتنا
+</h3>
+
+<p style="
+color:white;
+line-height:2;
+font-size:18px;
+">
+تقديم خدمات رقمية احترافية تساعد العملاء على النجاح
+والتميز في عالم التكنولوجيا الحديثة والإنترنت.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- المنتجات -->
+
+<div id="products" class="page">
+
+<h2 style="font-size:40px;color:white;text-shadow:0 0 10px black;">
+💻 منتجاتنا المميزة 💻
+</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>💻 لابتوب</h3>
+<p>تصميم مواقع إلكترونية احترافية.</p>
+<div class="price">50 JD</div>
+<button class="buy-btn" onclick="buyProduct('لابتوب')">
+شراء
+</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<h3>📱 هاتف ذكي</h3>
+<p>تطوير تطبيقات موبايل حديثة.</p>
+<div class="price">70 JD</div>
+<button class="buy-btn" onclick="buyProduct('هاتف ذكي')">
+شراء
+</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+<h3>🎧 سماعات احترافية</h3>
+<p>سماعات فخمة بصوت نقي وجودة عالية.</p>
+<div class="price">25 JD</div>
+<button class="buy-btn" onclick="buyProduct('سماعات')">
+شراء
+</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>⌚ ساعة ذكية</h3>
+<p>أحدث الأجهزة والتقنيات الحديثة.</p>
+<div class="price">40 JD</div>
+<button class="buy-btn" onclick="buyProduct('ساعة ذكية')">
+شراء
+</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>📱 آيباد</h3>
+<p>أجهزة لوحية حديثة بأداء قوي وسريع.</p>
+<div class="price">90 JD</div>
+<button class="buy-btn" onclick="buyProduct('آيباد')">
+شراء
+</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+<h3>🖥️ كمبيوتر</h3>
+<p>أجهزة كمبيوتر احترافية للعمل والألعاب.</p>
+<div class="price">120 JD</div>
+<button class="buy-btn" onclick="buyProduct('كمبيوتر')">
+شراء
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- الخدمات -->
+
+<div id="prices" class="page">
+
+<div class="box">
+
+<h2>💰 الخدمات 💰</h2>
+
+<br>
+
+<p>💻 تصميم موقع إلكتروني : 50 - 150 دينار</p>
+
+<p>📱 تطوير تطبيق موبايل : 70 - 250 دينار</p>
+
+<p>🛒 متجر إلكتروني : 100 - 300 دينار</p>
+
+<p>🎨 تصميم واجهات احترافية : 40 - 120 دينار</p>
+
+</div>
+
+</div>
+
+<!-- السلة -->
+
+<div id="cart" class="page">
+
+<div class="box">
+
+<h2>🛒 سلة الشراء 🛒</h2>
+
+<br>
+
+<p id="cart-text">
+لا يوجد منتجات حالياً 🌸
+</p>
+
+<br>
+
+<p>💳 بطاقة ائتمان</p>
+<p>💵 كاش عند الاستلام</p>
+<p>🏦 تحويل بنكي</p>
+
+<br>
+
+<button class="buy-btn" onclick="confirmOrder()">
+تأكيد الطلب
+</button>
+
+</div>
+
+</div>
+
+<!-- التواصل -->
+
+<div id="contact" class="page">
+
+<div class="box">
+
+<h2>📞 اتصل بنا 📞</h2>
+
+<br>
+
+<p>📱 0790000000</p>
+
+<br>
+
+<p>📧 webnet@email.com</p>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Web Net | جميع الحقوق محفوظة 💖
+
+</footer>
+
+<script>
+
+function showPage(pageId){
+
+let pages = document.querySelectorAll('.page');
+
+pages.forEach(page => {
+page.classList.remove('active');
+});
+
+document.getElementById(pageId).classList.add('active');
+
+}
+
+let cartItems = [];
+
+function buyProduct(product){
+
+cartItems.push(product);
+
+document.getElementById("cart-text").innerHTML =
+"🛍️ المنتجات داخل السلة:<br><br>" +
+cartItems.join("<br>");
+
+alert("تمت إضافة " + product + " إلى سلة الشراء 🌸");
+
+}
+
+function confirmOrder(){
+
+if(cartItems.length == 0){
+
+alert("السلة فارغة 🌸");
+
+}else{
+
+alert("تم تأكيد الطلب بنجاح 💖");
+
+}
+
+}
+
+function searchSite(){
+
+let search =
+document.getElementById("searchInput").value.toLowerCase();
+
+if(search.includes("من نحن")){
+
+showPage("about");
+
+}
+
+else if(
+search.includes("منتجات") ||
+search.includes("لابتوب") ||
+search.includes("هاتف") ||
+search.includes("سماعات")
+){
+
+showPage("products");
+
+}
+
+else if(search.includes("خدمات")){
+
+showPage("prices");
+
+}
+
+else if(search.includes("شراء")){
+
+showPage("cart");
+
+}
+
+else if(search.includes("اتصال")){
+
+showPage("contact");
+
+}
+
+else{
+
+alert("لم يتم العثور على نتائج 🌸");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
